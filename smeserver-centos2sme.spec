@@ -6,7 +6,7 @@ Summary: smeserver-centos2sme
 %define name smeserver-centos2sme
 %define version 6.9.1
 # version number CentosMajorVersion.SMEmajorVersion.RPMversion
-%define release 14
+%define release 15
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -16,7 +16,7 @@ Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArch: noarch
-BuildRequires: e-smith-devtools >= 1.13.1-03
+BuildRequires: smeserver-devtools >= 1.13.1-03
 Requires: centos-release >= 7
 
 %description
@@ -48,6 +48,9 @@ rm -rf $RPM_BUILD_ROOT
 touch /etc/hosts.deny_ssh
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 6.9.1-15.sme
+- Fix e-smith references in smeserver-centos2sme [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 6.9.1-14.sme
 - Roll up patches and move to git repo [SME: 12338]
 
