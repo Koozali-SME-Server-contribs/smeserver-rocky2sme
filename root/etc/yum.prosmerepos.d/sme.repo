@@ -1,102 +1,103 @@
-[base]
-enabled=1
-mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=os
-name=CentOS - os
-gpgcheck=1
-enablegroups=0
-exclude=initscripts libgsf
-
-[centosplus]
-enabled=0
-mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=centosplus
-name=CentOS - centosplus
-gpgcheck=1
-enablegroups=0
-
-[contrib]
-enabled=0
-mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=contrib
-name=CentOS - contrib
-gpgcheck=1
-enablegroups=0
-
-[extras]
-enabled=0
-mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=extras
-name=CentOS - extras
-gpgcheck=1
-enablegroups=0
-
-[fasttrack]
-enabled=0
-mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=fasttrack
-name=CentOS - fasttrack
-gpgcheck=1
-enablegroups=0
-
 [smeaddons]
 enabled=1
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeaddons-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeaddons-11
 name=SME Server - addons
 gpgcheck=1
 enablegroups=1
 
 [smecontribs]
 enabled=1
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smecontribs-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smecontribs-11
 name=SME Server - contribs
 gpgcheck=1
 enablegroups=1
 
 [smedev]
 enabled=0
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smedev-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smedev-11
 name=SME Server - dev
 gpgcheck=1
 enablegroups=1
 
 [smeextras]
 enabled=1
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeextras-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeextras-11
 name=SME Server - extras
 gpgcheck=1
 enablegroups=1
 
 [smeos]
 enabled=1
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeos-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeos-11
 name=SME Server - os
 gpgcheck=1
 enablegroups=1
 
 [smetest]
 enabled=0
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smetest-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smetest-11
 name=SME Server - test
-gpgcheck=1
-enablegroups=1
-
-[smeupdates]
-enabled=1
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeupdates-10
-name=SME Server - updates
 gpgcheck=1
 enablegroups=1
 
 [smeupdates-testing]
 enabled=0
-mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeupdates-testing-10
+mirrorlist=http://mirrorlist.contribs.org/mirrorlist/smeupdates-testing-11
 name=SME Server - updates testing
 gpgcheck=1
 enablegroups=1
 
-[updates]
-enabled=1
-mirrorlist=http://mirrorlist.centos.org/?release=$releasever&arch=$basearch&repo=updates
-name=CentOS - updates
-gpgcheck=1
-enablegroups=0
-exclude=initscripts libgsf
+[appstream] 
+enabled=1 
+mirrorlist=https://mirrors.rockylinux.org/mirrorlist?arch=$basearch&repo=AppStream-$releasever 
+name=Rocky Linux $releasever - AppStream 
+gpgcheck=1 
+enablegroups=1 
+priority=10 
+ 
+[baseos] 
+enabled=1 
+mirrorlist=https://mirrors.rockylinux.org/mirrorlist?arch=$basearch&repo=BaseOS-$releasever 
+name=Rocky Linux $releasever - BaseOS 
+gpgcheck=1 
+enablegroups=1 
+priority=10 
+
+[epel] 
+enabled=1 
+mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=epel-$releasever&arch=$basearch 
+name=Extra Packages for Enterprise Linux $releasever - $basearch 
+gpgcheck=1 
+enablegroups=1 
+
+[extras] 
+enabled=1 
+mirrorlist=https://mirrors.rockylinux.org/mirrorlist?arch=$basearch&repo=extras-$releasever 
+name=Rocky Linux $releasever - Extras  
+gpgcheck=1 
+enablegroups=1 
+
+[powertools] 
+enabled=1 
+mirrorlist=https://mirrors.rockylinux.org/mirrorlist?arch=$basearch&repo=PowerTools-$releasever 
+name=Rocky Linux $releasever - AppStream 
+gpgcheck=1 
+enablegroups=1 
+
+[remi] 
+enabled=0 
+mirrorlist=http://cdn.remirepo.net/enterprise/$releasever/remi/$basearch/mirror 
+name=Remi - base  
+gpgcheck=1 
+enablegroups=0 
+
+[remi-modular] 
+enabled=1 
+mirrorlist=http://cdn.remirepo.net/enterprise/$releasever/modular/$basearch/mirror 
+name=Remi - modular 
+gpgcheck=1 
+enablegroups=0 
+priority=10 
 
 [remi-safe]
 enabled=1

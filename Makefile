@@ -1,6 +1,6 @@
-# Makefile for source rpm: smeserver-centos2sme
+# Makefile for source rpm: smeserver-rocky2sme
 # $Id: Makefile,v 1.1 2019/12/15 22:23:42 jpp Exp $
-NAME := smeserver-centos2sme
+NAME := smeserver-rocky2sme
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common
