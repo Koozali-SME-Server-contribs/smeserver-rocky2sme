@@ -61,7 +61,7 @@ dnf module enable -y squid:4
 dnf module enable -y container-tools:rhel8
 dnf module enable -y nginx:1.14
 dnf module enable -y freeradius:3.0
-
+dnf module enable -y composer:2
 
 echo "##########################################################################"
 echo "dnf install, installing SME Server ... very verbose, this may take a while:"
