@@ -6,7 +6,7 @@ Summary: smeserver-rocky2sme
 %define name smeserver-rocky2sme
 %define version 8.11.1
 # version number CentosMajorVersion.SMEmajorVersion.RPMversion
-%define release 2
+%define release 3
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -48,6 +48,9 @@ rm -rf $RPM_BUILD_ROOT
 touch /etc/hosts.deny_ssh
 
 %changelog
+* Mon Jul 06 2026 Trevor Batley <trevorb@koozali.org> 8.11.1-3.sme
+- Set modularity to allow inclusion of composer [SME: 13643]
+
 * Tue Sep 30 2025 Trevor Batley <trevor@batley.id.au> 8.11.1-2.sme
 - typo in restart of radiusd service [SME: 13198]
 - remove confirmation of mdule change for mariadb [SME: 13201]
