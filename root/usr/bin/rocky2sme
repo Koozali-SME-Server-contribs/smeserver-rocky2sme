@@ -1,7 +1,9 @@
 #!/bin/bash
 
 
-echo "Welcome to the Rocky Linux to Koozali SME Server script. Are you sure you have at least one ethernet interface before proceeding ? Hit Ctrl+C if unsure, press 'enter' if you are OK to proceed."
+echo "Welcome to the Rocky Linux to Koozali SME Server script."
+echo "Are you sure you have at least one ethernet interface before proceeding?"
+echo "Hit Ctrl+C if unsure, press 'enter' if you are OK to proceed."
 read testme
 
 echo "disabling and removing SELinux"
@@ -37,7 +39,8 @@ echo "cleaning dnf cache"
 dnf --enablerepo=* clean all 1>/dev/null
 
 echo "##########################################################################"
-echo "dnf upgrade to install last updates, this may take a while, output is hidden unless there is an error, be patient:"
+echo "dnf upgrade to install last updates, this may take a while."
+echo "Output is hidden unless there is an error, so please be patient:"
 dnf upgrade -y 1>/dev/null
 
 # they might have come back with upgrade...
@@ -62,6 +65,7 @@ dnf module enable -y container-tools:rhel8
 dnf module enable -y nginx:1.14
 dnf module enable -y freeradius:3.0
 dnf module enable -y composer:2
+dnf module enable -y llvm-toolset:rhel8
 
 echo "##########################################################################"
 echo "dnf install, installing SME Server ... very verbose, this may take a while:"
@@ -76,7 +80,8 @@ else
 fi
 
 echo "##########################################################################"
-echo "dnf upgrade"
+echo "dnf upgrade to make sure we are all up-to-date"
+echo "Output is hidden unless there is an error, so please be patient:"
 dnf upgrade -y 1>/dev/null
 
 echo "##########################################################################"
@@ -146,7 +151,9 @@ echo "set SSHD to accept root login with rsa key"
 
 echo "##########################################################################"
 echo "Enable access to server-manager to the following IPs:"
-echo "Please type IP.IP.IP.IP/255.255.255.255,IP2.IP2.IP2.IP2/255.255.255.255  to allow access to the manager from the desired IP. Leave blank if you do want to have access to the manager from outside the lan. Fill with 0.0.0.0/0.0.0.0 if you live on the edge!"
+echo "- Please type IP/netmask,IP/netmask (xxx.xxx.xxx.xxx/255.255.255.255) to allow access to server-manager from the desired IP/netmask."
+echo "- Leave blank if you do NOT want to have access to server-manager from outside the lan."
+echo "- Fill with 0.0.0.0/0.0.0.0 if you live on the edge!"
 read validfrom
 if [ ! -z "$validfrom" ]; then
 	/sbin/e-smith/db configuration setprop httpd-admin ValidFrom  $validfrom

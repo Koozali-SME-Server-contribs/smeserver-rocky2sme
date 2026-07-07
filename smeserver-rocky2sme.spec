@@ -6,7 +6,7 @@ Summary: smeserver-rocky2sme
 %define name smeserver-rocky2sme
 %define version 8.11.1
 # version number CentosMajorVersion.SMEmajorVersion.RPMversion
-%define release 4
+%define release 5
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -48,8 +48,12 @@ rm -rf $RPM_BUILD_ROOT
 touch /etc/hosts.deny_ssh
 
 %changelog
+* Tue Jul 07 2026 Trevor Batley ,trevorb@koozali.org> 8.11.1-5.sme
+- reword external IP server-manager access description [SME: 13645]
+- add in missing modules enabled [SME: 13648]
+
 * Mon Jul 06 2026 Trevor Batley <trevorb@koozali.org> 8.11.1-4.sme
-* add in the missing change to the /usr/bin/rocky2sme script [SME: 13643]
+- add in the missing change to the /usr/bin/rocky2sme script [SME: 13643]
 
 * Mon Jul 06 2026 Trevor Batley <trevorb@koozali.org> 8.11.1-3.sme
 - Set modularity to allow inclusion of composer [SME: 13643]
