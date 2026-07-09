@@ -6,7 +6,7 @@ Summary: smeserver-rocky2sme
 %define name smeserver-rocky2sme
 %define version 8.11.1
 # version number CentosMajorVersion.SMEmajorVersion.RPMversion
-%define release 5
+%define release 6
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -48,7 +48,10 @@ rm -rf $RPM_BUILD_ROOT
 touch /etc/hosts.deny_ssh
 
 %changelog
-* Tue Jul 07 2026 Trevor Batley ,trevorb@koozali.org> 8.11.1-5.sme
+* Thu Jul 09 2026 Trevor Batley <trevorb@koozali.org> 8.11.1-6.sme
+- remove NetwrokManager-config-server as well [SME: 13202]
+
+* Tue Jul 07 2026 Trevor Batley <trevorb@koozali.org> 8.11.1-5.sme
 - reword external IP server-manager access description [SME: 13645]
 - add in missing modules enabled [SME: 13648]
 

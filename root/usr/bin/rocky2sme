@@ -17,6 +17,7 @@ dnf remove -y cockpit* 1>/dev/null
 
 echo "removing NetworkManager"
 dnf remove -y NetworkManager 1>/dev/null
+dnf remove -y NetworkManager-config-server 1>/dev/null
 
 echo "copy of current network config in root/rocky2sme-prenetwork"
 ip address > /root/rocky2sme-prenetwork ; ip route >>/root/rocky2sme-prenetwork
